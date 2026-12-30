@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salary Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0e1a1a;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .container {
+      display: flex;
+      width: 800px;
+      height: 400px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    /* LEFT PANEL */
+    .left-panel {
+      width: 40%;
+      background-color: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .left-top h3 {
+      color: #00ffff;
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .top-caption {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .animated-quote {
+        display: flex;
+  flex-direction: column;
+  align-items: center;
+      max-width: 250px;
+     width: 100%;
+      margin: 0 auto 20px auto;
+      color: #999;
+      text-transform: uppercase;
+      font-size: 25px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .flip {
+      height: 40px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 5px;
+    }
+
+    .flip > div {
+      display: flex;
+      flex-direction: column;
+      animation: show 6s linear infinite;
+    }
+
+    .flip > div > div {
+      padding: 6px 16px;
+      color: #fff;
+      background: #42c58a;
+      border-radius: 5px;
+      margin: 2px 0;
+    }
+
+    @keyframes show {
+      0%, 20%   { transform: translateY(0); }
+      25%, 45%  { transform: translateY(-100%); }
+      50%, 70%  { transform: translateY(-200%); }
+      75%, 100% { transform: translateY(0); }
+    }
+
+    .left-bottom {
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    .bottom-tip {
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      width: 60%;
+      background-color: #0e1a1a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .right-panel h2 {
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="number"] {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #00ffff;
+      padding: 10px;
+      margin-bottom: 25px;
+      color: #fff;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input[type="submit"] {
+      padding: 12px;
+      background-color: transparent;
+      border: 2px solid #00ffff;
+      color: #00ffff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #00ffff;
+      color: #0e1a1a;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <div class="left-panel">
+      <!-- Top Message -->
+      <div class="left-top">
+        <h3>Welcome!</h3>
+        <p class="top-caption">Your journey to smarter salary decisions starts here.</p>
+      </div>
+
+      <!-- Center Animated Quote -->
+      <div class="animated-quote">
+        Make 
+        <div class="flip">
+          <div><div>Work</div></div>
+          <div><div>Skills</div></div>
+          <div><div>Salary</div></div>
+          <div><div>Growth</div></div>
+        </div>
+        Awesome!
+      </div>
+
+      <!-- Bottom Tips -->
+      <div class="left-bottom">
+        <p class="bottom-tip">💼 Tip: More skills = better pay!</p>
+        <p class="bottom-tip">📊 Keep upgrading to boost your career graph.</p>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <h2>Predict Salary</h2>
+      <form method="post">
+  <input type="number" name="exp" placeholder="Years of Experience" step="0.1" required>
+  <input type="submit" value="Predict">
+</form>
+
+
+      {% if prediction is not none %}
+      <div class="result">
+        {% if prediction == 'Invalid input' %}
+        Error: Please enter a valid number.
+        {% else %}
+        Predicted Salary: ₹{{ prediction }}
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    
+  </div>
+
+</body>
+</html>
