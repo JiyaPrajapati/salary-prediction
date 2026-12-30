@@ -26,3 +26,4 @@ Machine Learning + Web Development
 
 ## Objective
 To demonstrate the practical integration of Machine Learning with a web application.
+
